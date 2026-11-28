@@ -64,7 +64,9 @@ func _physics_process(delta:float)->void:
 	if not is_on_floor() or velocity.y > 0.0:
 		velocity.y += GRAVITY * delta
 	
-	if not disabled:
+	if disabled:
+		velocity.x = lerp(velocity.x, 0.0, slide.y)
+	else:
 		_process_actions()
 		_update_aim_angle()
 	
@@ -114,7 +116,7 @@ func _is_axis_action_pressed(action_name: String, axis: JoyAxis) -> bool:
 	return (id == 0 and Input.is_action_pressed(action_name)) or Input.get_joy_axis(id, axis) > 0.5
 
 
-func _process_actions()->void:
+func _process_actions() -> void:
 	var axis := _get_movement_axis()
 	var movement := (axis if abs(axis) > 0.25 else 0.0) * speed
 	
